@@ -1,5 +1,8 @@
 # Credit union portfolio review
 
+**[Karl Davis · All 10 projects](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio)**  
+[Ellie Receptionist](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/ellie) · [AI Research Workflow](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/research) · [n8n Waitlist](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/waitlist) · [Zayis Business Tools](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/zayis)
+
 [View the five-page report](dashboard/mock_credit_union_dashboard.pdf) · [Download the Power BI file](dashboard/mock_credit_union_dashboard.pbix) · [Review the SQL](sql/) · [Read the findings](documentation/findings_and_recommendations.md)
 
 **Which numbers should a risk team investigate before deciding where to focus collections?** This independent project uses synthetic Mockaroo data and a PostgreSQL model to examine lending, deposits and member activity. Power BI and DAX bring those views together in one report.
