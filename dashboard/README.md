@@ -1,35 +1,15 @@
-# Dashboard Files
+# Power BI report
 
-This folder contains the Power BI dashboard files and dashboard screenshots for the Credit Union BI reporting project.
+[PDF preview](mock_credit_union_dashboard.pdf) · [Power BI Desktop file](mock_credit_union_dashboard.pbix)
 
-## Dataset Disclaimer
+Both files use synthetic data. The PDF captures the exported filter state. Compare against that view before applying filters in Desktop.
 
-This project uses a synthetic relational dataset generated with Mockaroo for portfolio and demonstration purposes.
+| Page | Focus |
+| --- | --- |
+| 1. Executive Dashboard | Membership, account, transaction and lending KPIs |
+| 2. Customer Insights | Join dates, geography and member growth |
+| 3. Transaction Analysis | Activity by time and transaction type |
+| 4. Account Performance | Balances, outliers and account mix |
+| 5. Loan Portfolio Health | Exposure, overdue loans and borrower concentration |
 
-The dataset was designed to simulate a realistic credit union business environment and includes approximately 1,000 records across four interconnected domains:
-
-- Members
-- Accounts
-- Transactions
-- Loans
-
-## Included Files
-
-### credit_union_dashboard.pbix
-Primary Power BI dashboard source file containing:
-- data model
-- DAX measures
-- KPI reporting
-- interactive visuals
-- dashboard pages
-
-### credit_union_dashboard_preview.pdf
-PDF export of the full multi-page dashboard for quick viewing without Power BI Desktop.
-
-## Dashboard Pages
-
-- Executive Dashboard
-- Customer Insights
-- Transaction Analysis
-- Account Performance
-- Loan Portfolio Health
+[Interpretation and open data checks](../documentation/findings_and_recommendations.md)

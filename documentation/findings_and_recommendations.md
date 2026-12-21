@@ -1,25 +1,19 @@
-# Findings & Recommendations
+# Portfolio review notes
 
-## Key Findings
+[Report](../dashboard/mock_credit_union_dashboard.pdf) · [SQL checks](../sql/reconcile_portfolio.sql)
 
-### Loan Delinquency Risk
-The dashboard identified 232 overdue loans across 747 total loans, representing approximately 31% delinquency exposure.
+## Loan risk
 
-### Declining Member Growth
-Membership growth trends showed visible decline beginning in later reporting years.
+Page 5 shows 232 overdue loans. The prior write-up used 747 as the base (31.1%). The latest report displays 1K loans, and the mix chart labels 227 loans as 22.7%. That suggests a base near 1,000. Confirm whether 747 reflects a subset, distinct IDs or an older extract. Compare the SQL results against the DAX measures with filters cleared.
 
-### Account Concentration Risk
-A small group of high-value accounts represented a disproportionate share of total deposits.
+Rank loan types by both overdue share and dollars outstanding. A high count can simply reflect a larger product line. Confirm whether loan_amount represents original principal or current exposure before interpreting the dollar totals.
 
----
+## Accounts and activity
 
-# Recommendations
+Page 4 reports 896 accounts and 0.90 accounts per member. Page 2 displays 1.00 average accounts. Check the population of members included in each average and compare row counts with distinct identifiers. A balance of $149.27M divided by 896 is about $166.6K, while the displayed average is $149.27K. Verify the denominator before using that KPI.
 
-## Improve Delinquency Monitoring
-Implement segmented delinquency monitoring and outreach processes focused on high-risk loan categories.
+Page 1 reports 971 transactions. Compare distinct transaction IDs against the underlying rows grouped by type before reconciling the mix chart.
 
-## Increase Member Retention
-Develop re-engagement campaigns targeting inactive or low-engagement members.
+## Membership
 
-## Monitor High-Value Accounts
-Establish relationship management processes for high-balance account holders to reduce deposit concentration risk.
+The dashboard reports 88 new members last year. Compare equal observation windows and check for partial years before drawing a growth conclusion. New-member counts alone cannot establish retention.

@@ -1,115 +1,23 @@
-# Credit Union Business Intelligence Dashboard
+# Credit union portfolio review
 
-Business Intelligence dashboard project built using Power BI, PostgreSQL, SQL, and DAX to provide executive reporting and operational insights for a mock credit union environment.
+[View the five-page report](dashboard/mock_credit_union_dashboard.pdf) · [Download the Power BI file](dashboard/mock_credit_union_dashboard.pbix) · [Review the SQL](sql/) · [Read the findings](documentation/findings_and_recommendations.md)
 
----
+**Which numbers should a risk team investigate before deciding where to focus collections?** This independent project uses synthetic Mockaroo data and a PostgreSQL model to examine lending, deposits and member activity. Power BI and DAX bring those views together in one report.
 
-## Project Overview
+## What the report shows
 
-This project was designed to centralize reporting across four business domains:
+| Question | Evidence in the export | Next check |
+| --- | --- | --- |
+| How large is the loan book? | $333.79M in reported loan exposure and 232 overdue loans | Compare overdue counts and balances by loan type using the same population. |
+| How concentrated are deposits? | $149.27M in reported balances and 896 accounts on the executive page | Compare the largest balances with the portfolio total and verify the account count. |
+| Is activity changing? | The executive page shows 971 transactions and 88 new members last year | Compare complete periods and distinguish unique IDs from rows. |
 
-- Members
-- Accounts
-- Transactions
-- Loans
+## Reading the report
 
-The dashboard provides leadership visibility into:
+Start with the executive page. Use **Customer Insights** and **Transaction Analysis** to explore membership and activity. **Account Performance** highlights balance outliers. **Loan Portfolio Health** separates exposure, borrower amounts and overdue counts by product.
 
-- loan risk analysis
-- KPI reporting
-- member growth
-- transaction activity
-- account concentration risk
-- operational trends
-- financial performance
+The earlier analysis used 747 loans as its denominator. The updated export displays a rounded **1K**. I report the overdue count here and leave the rate open until the filter context and record grain are reconciled. [Run the reconciliation checks](sql/reconcile_portfolio.sql).
 
----
+## Working with the project
 
-## Tools & Technologies
-
-- Power BI
-- PostgreSQL
-- SQL
-- DAX
-- Power Query
-- Excel
-
----
-
-## Dashboard Pages
-
-### Executive Dashboard
-High-level KPI overview of organizational performance.
-
-### Customer Insights
-Member growth trends, demographics, and geographic analysis.
-
-### Transaction Analysis
-Transaction activity, seasonality, and behavioral trends.
-
-### Account Performance
-Deposit concentration, outlier analysis, and account distribution.
-
-### Loan Portfolio Health
-Loan exposure analysis, delinquency tracking, and portfolio risk analysis.
-
----
-
-## Key Findings
-
-- Identified a 31% overdue loan rate across the loan portfolio
-- Detected declining member growth trends
-- Identified high-value account concentration risk
-- Highlighted transaction behavior patterns across multiple account segments
-
----
-
-## Technical Workflow
-
-1. Designed relational database schema in PostgreSQL
-2. Loaded and validated CSV datasets
-3. Connected PostgreSQL to Power BI
-4. Developed DAX measures and KPI calculations
-5. Built interactive dashboard pages and visual storytelling visuals
-
----
-
-## Repository Structure
-
-```text
-dashboard/
-sql/
-documentation/
-assets/
-```
-
----
-
-## Dataset Disclaimer
-
-This project uses a synthetic relational dataset generated with Mockaroo for portfolio and demonstration purposes.
-
-The dataset was designed to simulate a realistic credit union business environment and includes approximately 1,000 records across interconnected domains including members, accounts, transactions, and loans.
-
----
-
-## Dashboard Preview
-
-Dashboard files are available in the `/dashboard` folder:
-
-- `credit_union_dashboard.pbix`
-- `credit_union_dashboard_preview.pdf`
-
----
-
-## Repository Contents
-
-### dashboard/
-Contains Power BI dashboard files and dashboard exports.
-
-### documentation/
-Contains business case documentation, ETL workflow notes, KPI logic, and project findings.
-
-### sql/
-Contains PostgreSQL schema scripts, data loading scripts, validation queries, and business analysis queries.
-
+The PDF opens without Power BI. Download the PBIX and open it in Power BI Desktop to explore filters. A data refresh requires a compatible PostgreSQL source and local connection settings. The SQL files show the analytical logic. No live financial institution or customer data is represented.
