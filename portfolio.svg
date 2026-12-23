@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="508" viewBox="0 0 1000 508" font-family="Arial, sans-serif" fill="#173448">
+<title>Credit union analysis of 1,000 synthetic records</title>
+<rect width="1000" height="508" fill="#f3f7fa"/>
+<rect width="1000" height="100" fill="#102f42"/>
+<text x="34" y="39" fill="#71dbcc" font-size="17" letter-spacing="2">CREDIT UNION   /   SYNTHETIC PORTFOLIO</text>
+<text x="34" y="79" fill="white" font-size="30" font-weight="bold">Delinquency by loan type</text>
+<text x="965" y="75" text-anchor="end" fill="white" font-size="21">164 of 1,000 records  ·  16.4%</text>
+<text x="34" y="142" font-size="18">Share of records marked delinquent in the source</text>
+<g transform="translate(34 166)" font-size="21"><text y="22">Mortgage</text><rect x="180" width="495" height="27" fill="#e0e9ec"/><rect x="180" width="458.3333333333333" height="27" fill="#07776f"/><text x="694" y="22" font-weight="bold">18.52%</text><text x="925" y="22" text-anchor="end">35 / 189</text></g>
+<g transform="translate(34 219)" font-size="21"><text y="22">Auto</text><rect x="180" width="495" height="27" fill="#e0e9ec"/><rect x="180" width="447.02643171806164" height="27" fill="#07776f"/><text x="694" y="22" font-weight="bold">18.06%</text><text x="925" y="22" text-anchor="end">41 / 227</text></g>
+<g transform="translate(34 272)" font-size="21"><text y="22">Credit card</text><rect x="180" width="495" height="27" fill="#e0e9ec"/><rect x="180" width="397.5388601036269" height="27" fill="#07776f"/><text x="694" y="22" font-weight="bold">16.06%</text><text x="925" y="22" text-anchor="end">31 / 193</text></g>
+<g transform="translate(34 325)" font-size="21"><text y="22">Home equity</text><rect x="180" width="495" height="27" fill="#e0e9ec"/><rect x="180" width="362.82722513089004" height="27" fill="#07776f"/><text x="694" y="22" font-weight="bold">14.66%</text><text x="925" y="22" text-anchor="end">28 / 191</text></g>
+<g transform="translate(34 378)" font-size="21"><text y="22">Personal</text><rect x="180" width="495" height="27" fill="#e0e9ec"/><rect x="180" width="358.875" height="27" fill="#07776f"/><text x="694" y="22" font-weight="bold">14.50%</text><text x="925" y="22" text-anchor="end">29 / 200</text></g>
+<path d="M34 439 H960" stroke="#bbcdd5"/>
+<text x="34" y="479" font-size="18">The original dashboard flagged 232 records for risk. Only 58 also carried a delinquent status.</text>
+</svg>

@@ -4,6 +4,8 @@
 
 [Reconciliation results](documentation/findings_and_recommendations.md) · [PostgreSQL checks](sql/reconcile_portfolio.sql) · [Reproduce the analysis](sql/README.md) · [DAX definitions](documentation/dax_measures.md)
 
+![Source delinquency ranges from 14.50% for personal loans to 18.52% for mortgages](portfolio.svg)
+
 ## Where to focus
 
 | Product | Delinquent records | Total rows | Share |
