@@ -1,41 +1,28 @@
-# DAX Measures
+# Power BI measure guide
 
-## Total Members
-
-```DAX
-Total Members = COUNT(members[member_id])
-```
-
-## Total Transactions
+The saved Overdue Loans measure counts rows where Risk Status equals Overdue. Use these separate measures for a revised report. Format the rate as a percentage.
 
 ```DAX
-Total Transactions = COUNT(transactions[transaction_id])
+Loan Records = COUNTROWS('public loans')
+
+Delinquent Records =
+CALCULATE([Loan Records], 'public loans'[status] = "delinquent")
+
+Delinquent Record Share =
+DIVIDE([Delinquent Records], CALCULATE([Loan Records], REMOVEFILTERS('public loans'[status])))
+
+Risk Flags =
+CALCULATE([Loan Records], 'public loans'[Risk Status] = "Overdue")
+
+Account Records = COUNTROWS('public accounts')
+
+Distinct Account IDs = DISTINCTCOUNT('public accounts'[account_id])
+
+Average Balance per Record = AVERAGE('public accounts'[balance])
+
+Transaction Records = COUNTROWS('public transactions')
+
+Distinct Transaction IDs = DISTINCTCOUNT('public transactions'[transaction_id])
 ```
 
-## Total Balance
-
-```DAX
-Total Balance = SUM(accounts[balance])
-```
-
-## Overdue Loans
-
-```DAX
-Overdue Loans =
-CALCULATE(
-    COUNT(loans[loan_id]),
-    loans[status] = "Overdue"
-)
-```
-
-## Average Loan Size
-
-```DAX
-Average Loan Size = AVERAGE(loans[loan_amount])
-```
-
-## Largest Transaction
-
-```DAX
-Largest Transaction = MAX(transactions[amount])
-```
+Keep product filters active when comparing rates. Clear status and risk slicers to reproduce the portfolio totals.

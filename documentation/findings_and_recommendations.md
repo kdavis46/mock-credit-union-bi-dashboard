@@ -1,19 +1,32 @@
-# Portfolio review notes
+# Results from the saved Power BI model
 
-[Report](../dashboard/mock_credit_union_dashboard.pdf) · [SQL checks](../sql/reconcile_portfolio.sql)
+[Run the checks](../sql/README.md) · [Measure definitions](dax_measures.md)
 
 ## Loan risk
 
-Page 5 shows 232 overdue loans. The prior write-up used 747 as the base (31.1%). The latest report displays 1K loans, and the mix chart labels 227 loans as 22.7%. That suggests a base near 1,000. Confirm whether 747 reflects a subset, distinct IDs or an older extract. Compare the SQL results against the DAX measures with filters cleared.
+The 1,000 records have 747 distinct loan IDs. For 119 IDs the source status varies across rows. Dividing a row count by 747 mixes two different units. No unique loan delinquency rate can be inferred without reliable keys.
 
-Rank loan types by both overdue share and dollars outstanding. A high count can simply reflect a larger product line. Confirm whether loan_amount represents original principal or current exposure before interpreting the dollar totals.
+| Original risk label | Current | Delinquent | Charged off |
+| --- | ---: | ---: | ---: |
+| Overdue | 174 | 58 | 0 |
+| At Risk | 14 | 8 | 0 |
+| Current | 468 | 98 | 0 |
+| Charged Off | 0 | 0 | 180 |
 
-## Accounts and activity
+The rule labels charged-off records first. It flags other records at 15% interest or higher, or at least $500,000 with interest at or above 10%. Using that flag for collections would miss 106 delinquent records. Use source status for this review and require due dates and payment history for a days-past-due analysis.
 
-Page 4 reports 896 accounts and 0.90 accounts per member. Page 2 displays 1.00 average accounts. Check the population of members included in each average and compare row counts with distinct identifiers. A balance of $149.27M divided by 896 is about $166.6K, while the displayed average is $149.27K. Verify the denominator before using that KPI.
+Loan amounts sum to $333,790,060.89. The available data does not establish outstanding principal.
 
-Page 1 reports 971 transactions. Compare distinct transaction IDs against the underlying rows grouped by type before reconciling the mix chart.
+## Accounts, members and transactions
 
-## Membership
+| Measure | Reconciled value |
+| --- | ---: |
+| Member IDs | 1,000 |
+| Joined during calendar 2025 | 88 |
+| Account rows / distinct account IDs | 1,000 / 896 |
+| Total balance / average per row | $149,265,002.54 / $149,265.00 |
+| Transaction rows / distinct transaction IDs | 1,000 / 971 |
+| Transaction volume / average per row | $26,524,498.18 / $26,524.50 |
+| Largest transaction | $52,999.60 |
 
-The dashboard reports 88 new members last year. Compare equal observation windows and check for partial years before drawing a growth conclusion. New-member counts alone cannot establish retention.
+The two accounts-per-member cards use different numerators. One divides 1,000 rows by 1,000 members. The other divides 896 distinct IDs by 1,000 members and rounds to 0.90. The original membership card uses a rolling year definition, so its value can change.

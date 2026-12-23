@@ -1,27 +1,20 @@
--- PostgreSQL. Run on the synthetic source before joining tables.
--- Inspect available identifier columns first.
-SELECT table_name, column_name, data_type
-FROM information_schema.columns
-WHERE table_schema = current_schema()
-  AND table_name IN ('loans', 'accounts', 'transactions')
-ORDER BY table_name, ordinal_position;
+SELECT COALESCE(loan_type,'All products') AS product, COUNT(*) AS records,
+       COUNT(DISTINCT loan_id) AS distinct_ids,
+       COUNT(*) FILTER (WHERE status='delinquent') AS delinquent,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE status='delinquent') / NULLIF(COUNT(*),0),2) AS delinquent_pct,
+       COUNT(*) FILTER (WHERE risk_label='Overdue') AS model_flags,
+       SUM(loan_amount) AS loan_amount
+FROM loans GROUP BY GROUPING SETS ((),(loan_type))
+ORDER BY records DESC;
 
--- Compare portfolio and product totals. Each rate uses the same row grain.
-SELECT CASE WHEN GROUPING(loan_type) = 1 THEN 'All loans' ELSE loan_type END AS product,
-       COUNT(*) AS rows_in_scope,
-       COUNT(DISTINCT loan_id) AS unique_loan_ids,
-       COUNT(*) FILTER (WHERE status = 'Overdue') AS overdue_rows,
-       COUNT(DISTINCT loan_id) FILTER (WHERE status = 'Overdue') AS overdue_ids,
-       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'Overdue') / NULLIF(COUNT(*), 0), 2) AS overdue_row_pct,
-       SUM(loan_amount) FILTER (WHERE status = 'Overdue') AS overdue_loan_amount
-FROM loans
-GROUP BY GROUPING SETS ((), (loan_type));
+SELECT risk_label, status, COUNT(*) AS records FROM loans GROUP BY 1,2 ORDER BY 1,2;
 
-SELECT COUNT(*) AS rows_in_scope, COUNT(DISTINCT account_id) AS unique_accounts,
-       COUNT(balance) AS populated_balances, SUM(balance) AS total_balance,
-       AVG(balance) AS average_per_populated_row
-FROM accounts;
+SELECT COUNT(*) AS conflicting_ids FROM (
+    SELECT loan_id FROM loans GROUP BY loan_id HAVING COUNT(DISTINCT status)>1
+) conflicts;
 
-SELECT COUNT(*) AS rows_in_scope, COUNT(DISTINCT transaction_id) AS unique_transactions,
-       COUNT(*) FILTER (WHERE transaction_id IS NULL) AS missing_ids
-FROM transactions;
+SELECT COUNT(*) AS records, COUNT(DISTINCT account_id) AS distinct_ids,
+       SUM(balance) AS balance, ROUND(AVG(balance),2) AS mean_balance FROM accounts;
+SELECT COUNT(*) AS records, COUNT(DISTINCT transaction_id) AS distinct_ids,
+       SUM(amount) AS volume, ROUND(AVG(amount),2) AS mean_amount, MAX(amount) AS largest FROM transactions;
+SELECT COUNT(*) AS members, COUNT(*) FILTER (WHERE EXTRACT(YEAR FROM join_date)=2025) AS joined_2025 FROM members;

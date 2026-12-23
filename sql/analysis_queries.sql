@@ -1,8 +1,8 @@
 SELECT
     loan_type,
-    COUNT(*) AS overdue_loans
+    COUNT(*) AS delinquent_records
 FROM loans
-WHERE status = 'Overdue'
+WHERE status = 'delinquent'
 GROUP BY loan_type;
 
 SELECT

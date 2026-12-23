@@ -1,31 +1,16 @@
-CREATE TABLE members (
-    member_id TEXT PRIMARY KEY,
-    first_name VARCHAR(50),
-    last_name VARCHAR(50),
-    city VARCHAR(50),
-    join_date DATE
-);
-
+-- Synthetic source identifiers repeat. Preserve rows for reconciliation.
+CREATE TABLE members (member_id bigint PRIMARY KEY, join_date date);
 CREATE TABLE accounts (
-    account_id TEXT PRIMARY KEY,
-    member_id TEXT,
-    account_type VARCHAR(50),
-    balance NUMERIC(12,2)
+    row_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    account_id bigint, member_id bigint, account_type text, balance numeric
 );
-
 CREATE TABLE transactions (
-    transaction_id TEXT PRIMARY KEY,
-    account_id TEXT,
-    transaction_type VARCHAR(50),
-    amount NUMERIC(12,2),
-    transaction_date DATE
+    row_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    transaction_id bigint, account_id bigint, transaction_type text,
+    amount numeric, transaction_date date
 );
-
 CREATE TABLE loans (
-    loan_id TEXT PRIMARY KEY,
-    member_id TEXT,
-    loan_type VARCHAR(50),
-    loan_amount NUMERIC(12,2),
-    interest_rate NUMERIC(5,2),
-    status VARCHAR(50)
+    row_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    loan_id bigint, member_id bigint, loan_type text, loan_amount numeric,
+    interest_rate numeric, monthly_payment numeric, status text, risk_label text
 );

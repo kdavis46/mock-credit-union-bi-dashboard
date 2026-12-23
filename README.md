@@ -1,26 +1,25 @@
 # Credit union portfolio review
 
-**[Karl Davis · Project portfolio](https://github.com/kdavis46)**  
-[Zayis Lead Finder](https://github.com/kdavis46/zayis-lead-finder) · [Ellie Receptionist](https://github.com/kdavis46/ellie-receptionist) · [n8n Waitlist](https://github.com/kdavis46/n8n-waitlist-automation) · [Zayis Business Tools](https://github.com/kdavis46/zayis-business-tools)
+**Which loans should a risk analyst review first?** In this synthetic portfolio, 164 of 1,000 records carry a delinquent status. The dashboard flags 232 records using a separate risk rule. Only 58 records meet both criteria.
 
-[View the five-page report](dashboard/mock_credit_union_dashboard.pdf) · [Download the Power BI file](dashboard/mock_credit_union_dashboard.pbix) · [Review the SQL](sql/) · [Read the findings](documentation/findings_and_recommendations.md)
+[Reconciliation results](documentation/findings_and_recommendations.md) · [PostgreSQL checks](sql/reconcile_portfolio.sql) · [Reproduce the analysis](sql/README.md) · [DAX definitions](documentation/dax_measures.md)
 
-**Which numbers should a risk team investigate before deciding where to focus collections?** This independent project uses synthetic Mockaroo data and a PostgreSQL model to examine lending, deposits and member activity. Power BI and DAX bring those views together in one report.
+## Where to focus
 
-## What the report shows
+| Product | Delinquent records | Total rows | Share |
+| --- | ---: | ---: | ---: |
+| Mortgage | 35 | 189 | 18.52% |
+| Auto | 41 | 227 | 18.06% |
+| Credit card | 31 | 193 | 16.06% |
+| Home equity | 28 | 191 | 14.66% |
+| Personal | 29 | 200 | 14.50% |
 
-| Question | Evidence in the export | Next check |
-| --- | --- | --- |
-| How large is the loan book? | $333.79M in reported loan exposure and 232 overdue loans | Compare overdue counts and balances by loan type using the same population. |
-| How concentrated are deposits? | $149.27M in reported balances and 896 accounts on the executive page | Compare the largest balances with the portfolio total and verify the account count. |
-| Is activity changing? | The executive page shows 971 transactions and 88 new members last year | Compare complete periods and distinguish unique IDs from rows. |
+Auto has the most delinquent records. Mortgages have the highest observed share. Review both groups and validate identifiers before assigning cases. The synthetic data contains repeated IDs, so these percentages describe records.
 
-## Reading the report
+## Original Power BI report
 
-Start with the executive page. Use **Customer Insights** and **Transaction Analysis** to explore membership and activity. **Account Performance** highlights balance outliers. **Loan Portfolio Health** separates exposure, borrower amounts and overdue counts by product.
+[Five-page PDF](dashboard/mock_credit_union_dashboard.pdf) · [Power BI source](dashboard/mock_credit_union_dashboard.pbix)
 
-The earlier analysis used 747 loans as its denominator. The updated export displays a rounded **1K**. I report the overdue count here and leave the rate open until the filter context and record grain are reconciled. [Run the reconciliation checks](sql/reconcile_portfolio.sql).
+Read the original “Overdue Loans” card as a **risk flag**. It uses interest rate and loan amount. The source status supplies the delinquency count above. The original files preserve the measures used in this audit.
 
-## Working with the project
-
-The PDF opens without Power BI. Download the PBIX and open it in Power BI Desktop to explore filters. A data refresh requires a compatible PostgreSQL source and local connection settings. The SQL files show the analytical logic. No live financial institution or customer data is represented.
+This independent project uses synthetic Mockaroo data. No customer or institution is represented.
