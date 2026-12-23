@@ -18,6 +18,12 @@
 
 Auto has the most delinquent records. Mortgages have the highest observed share. Review both groups and validate identifiers before assigning cases. The synthetic data contains repeated IDs, so these percentages describe records.
 
+## Data quality checks
+
+The model flag missed 106 delinquent records, including 26 auto records. Of 1,000 transactions, only 184 match one account row. Another 33 have multiple matches and 783 have none. Keep transaction totals separate until the keys are repaired.
+
+[Review the SQL for missed records and account matches](sql/risk_review.sql) after loading the four tables. The query ranks products by missed records and counts account keys before joining to preserve the original transaction totals.
+
 ## Original Power BI report
 
 [Five-page PDF](dashboard/mock_credit_union_dashboard.pdf) · [Power BI source](dashboard/mock_credit_union_dashboard.pbix)
